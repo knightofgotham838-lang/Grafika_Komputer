@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jejak Betang | Museum Rumah Betang</title>
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><b aria-hidden="true">⌂</b><span>JEJAK BETANG<small>MUSEUM VIRTUAL</small></span></div>
+    <nav aria-label="Informasi"><button id="sources">Sumber penelitian</button><button id="help">Panduan</button></nav>
+  </header>
+  <main>
+    <section id="stage" aria-label="Pemandangan Rumah Betang">
+      <div id="viewport"></div>
+      <div class="stage-top">
+        <span class="mode"><i></i><span id="mode">Memuat model</span></span>
+        <div class="views" aria-label="Sudut kamera">
+          <button data-view="front" class="active">Depan</button><button data-view="side">Samping</button>
+          <button data-view="back">Belakang</button><button data-view="inside">Interior</button>
+        </div>
+      </div>
+      <div id="loading" role="status">Menyiapkan aset Blender…</div>
+      <div id="reticle" hidden aria-hidden="true">+</div>
+      <div id="walk-hint" hidden>WASD untuk jalan · Geser untuk melihat · E untuk pintu · Esc untuk keluar</div>
+      <div id="toast" role="status" hidden></div>
+      <div class="stage-caption"><span id="view-label">Tampak depan</span><span>DAYAK NGAJU · KALIMANTAN TENGAH</span></div>
+    </section>
+    <aside class="guide">
+      <p class="eyebrow">KALIMANTAN TENGAH</p>
+      <h1>Rumah Betang<span>.</span></h1>
+      <p class="intro">Temukan keseharian di Rumah Betang lewat delapan ruang pamer.</p>
+      <div class="quest">
+        <div><strong>Ruang dikunjungi</strong><span id="progress-count">0 / 8</span></div>
+        <progress id="progress" value="0" max="8" aria-label="Kemajuan eksplorasi"></progress>
+        <p id="mission">Pilih ruang atau mulai tur otomatis.</p>
+      </div>
+      <section class="rooms" aria-labelledby="rooms-title">
+        <h2 id="rooms-title">Ruang pamer</h2>
+        <div id="room-buttons" class="room-buttons"></div>
+      </section>
+      <article class="detail" aria-live="polite">
+        <div id="detail-tag" class="eyebrow">PANDUAN KUNJUNGAN</div>
+        <h2 id="detail-title">Selamat datang</h2>
+        <p id="detail-copy">Klik pintu atau pilih ruang untuk melihat koleksinya. Gunakan Buka atap untuk melihat susunan kedelapan ruang.</p>
+        <a id="detail-source" target="_blank" rel="noopener noreferrer" hidden>Lihat rujukan ↗</a>
+        <div id="detail-actions" class="room-controls"></div>
+      </article>
+      <section id="gallery" hidden>
+        <p class="eyebrow">KOLEKSI RUANG</p>
+        <div id="room-objects" class="room-objects" aria-label="Objek di dalam ruang"></div>
+        <p id="room-status" role="status"></p>
+        <div id="room-controls" class="room-controls"></div>
+      </section>
+      <details class="exterior"><summary>Bangunan dan halaman</summary>
+      <div id="components" class="components" aria-label="Komponen arsitektur"></div>
+      </details>
+    </aside>
+    <section class="toolbar" aria-label="Kontrol eksplorasi">
+      <button data-action="light">☀ Siang</button>
+      <button data-action="windows">Buka jendela</button>
+      <button data-action="roof">Buka atap</button>
+      <button data-action="tour">Tur 8 ruang</button>
+      <button data-action="walk">Mulai jalan</button>
+      <div class="zoom"><button data-action="zoomin" aria-label="Perbesar">+</button>
+      <button data-action="zoomout" aria-label="Perkecil">−</button></div>
+      <button data-action="reset">Reset kamera</button>
+      <label>Eksposur <input id="exposure" type="range" min="0.5" max="1.8" step="0.05" value="1.15"></label>
+    </section>
+  </main>
+  <dialog id="info">
+    <form method="dialog"><button class="close" aria-label="Tutup">×</button></form>
+    <div id="info-body"></div>
+  </dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

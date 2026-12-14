@@ -1,0 +1,89 @@
+:root{color-scheme:light;font-family:Arial,sans-serif;color:#222f27;background:#ede9dd;--ink:#1e352a;--paper:#f8f5eb;--line:#d8d5c7;--gold:#87632f}
+*{box-sizing:border-box}
+body{margin:0}
+button{cursor:pointer;font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #a87736;outline-offset:2px}
+button:disabled{opacity:.48;cursor:not-allowed}
+[hidden]{display:none!important}
+.top{height:65px;background:var(--ink);color:#f7f0dc;display:flex;align-items:center;justify-content:space-between;padding:0 26px;border-bottom:3px solid #a98345}
+.brand{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:800;letter-spacing:.18em}
+.brand b{color:#dfbd76;font-size:25px;line-height:31px;text-align:center;width:36px;border:1px solid #9b875e}
+.brand small{display:block;font-size:8px;color:#dfcfac;margin-top:5px;letter-spacing:.16em}
+.top nav{display:flex;gap:8px}
+.top button{font-size:12px;background:transparent;border:1px solid #7f8a70;color:#fff5de;padding:8px 12px;border-radius:4px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px;grid-template-rows:minmax(570px,calc(100dvh - 127px)) auto}
+#stage{position:relative;isolation:isolate;background:#a3bfc1;min-width:0;overflow:hidden}
+#viewport,#viewport canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none}
+.stage-top,.stage-caption{position:absolute;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}
+.stage-top{top:18px}.stage-caption{bottom:16px;color:#fff9e8;text-shadow:0 1px 7px #1c2d20;font-size:10px;letter-spacing:.13em;font-weight:700}
+.mode,.views{background:rgba(248,245,235,.95);box-shadow:0 3px 15px #22372926;border-radius:5px}
+.mode{padding:9px 10px;display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:11px;font-weight:700}
+.mode i{width:7px;height:7px;background:#748648;border-radius:50%}
+.views{display:flex;padding:4px;gap:2px;pointer-events:auto}
+.views button,.toolbar button{border:1px solid transparent;background:transparent;border-radius:4px;font-size:12px;font-weight:700;padding:7px 9px;white-space:nowrap}
+.views button:hover,.toolbar button:hover,.components button:hover{background:#e5e5d5}
+.views button.active,.toolbar button.active{background:var(--ink);color:#fff5de}
+.guide{background:var(--paper);border-left:1px solid var(--line);padding:24px 23px 20px;overflow:auto}
+.eyebrow{font-size:9px;font-weight:800;letter-spacing:.17em;color:#785a2b;margin:0}
+h1{font:700 clamp(48px,4.5vw,68px)/.88 Georgia,serif;letter-spacing:-.055em;color:var(--ink);margin:13px 0 15px}
+h1 span{color:#a37a3e}
+.intro,.detail p{font-size:13px;color:#49584b;line-height:1.55;margin:0}
+.quest{margin:20px 0 14px;padding:11px 11px 9px;background:#e9eadb;border-radius:5px}
+.quest>div{display:flex;justify-content:space-between;font-size:11px}
+.quest p{margin:1px 0 0;font-size:11px;color:#465348}
+progress{width:100%;height:8px;accent-color:#596b3e;margin:6px 0}
+.components{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.components button{text-align:left;background:#fffdf6;border:1px solid var(--line);border-radius:4px;font-size:11px;padding:9px 7px;line-height:1.2;min-height:34px;font-weight:700}
+.components button.visited::after{content:" ✓";color:#687341}
+.components button.active{border-color:#79612c;background:#ebe3ca}
+.detail{border-left:3px solid #9c7637;padding:11px 12px;margin-top:13px;background:#efeadb}
+.detail h2{font:700 19px/1.08 Georgia,serif;margin:5px 0 7px}
+.detail a,dialog a{color:#644b24;font-size:12px;display:inline-block;margin-top:6px}
+.rooms{margin-top:15px;padding-top:12px;border-top:1px solid var(--line)}
+.rooms h2{margin:0 0 8px;font:700 19px Georgia,serif;color:var(--ink)}
+.room-buttons{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.room-buttons button,.room-controls button,.room-objects button{font-size:11px;font-weight:700;border:1px solid #d8d4c3;border-radius:4px;padding:6px 8px;background:#fffdf6}
+.room-buttons button[aria-pressed="true"]{background:var(--ink);color:#fff5de;border-color:var(--ink)}
+.room-controls,.room-objects{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.room-controls button{background:#e5eadf;border-color:#c4cbb8}
+.room-objects button{font-weight:500}
+.room-controls button:hover,.room-objects button:hover{border-color:#9c7637}
+#room-status{margin:8px 0 3px;font-size:10px;color:#4c5948}
+#detail-actions:empty{display:none}
+.toolbar{grid-column:1/-1;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;background:#f4f0e5;border-top:1px solid var(--line);padding:9px 12px;min-height:62px}
+.toolbar button{border-color:#dcd8c8;background:#fffdf5}
+.toolbar label{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding-left:6px}
+.toolbar input{width:84px;accent-color:#79612c}
+.zoom{display:flex;gap:3px}
+#loading,#toast,#walk-hint{position:absolute;z-index:2;background:#1e352a;color:#fff5de;border:1px solid #a2946a;padding:11px 14px;border-radius:5px;font-size:12px;max-width:90%}
+#loading{top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+#toast,#walk-hint{bottom:42px;left:50%;transform:translateX(-50%);text-align:center}
+#walk-hint{bottom:77px}
+#reticle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:white;text-shadow:0 1px 5px black;pointer-events:none;font-size:24px}
+dialog{color:var(--ink);background:var(--paper);border:1px solid #9c7637;border-radius:7px;padding:22px 27px;max-width:min(470px,90vw);line-height:1.5}
+dialog::backdrop{background:#13271bc4}
+dialog h2{font-family:Georgia,serif;margin-top:0}
+dialog p,dialog li{font-size:14px}
+.close{float:right;margin-left:12px;background:transparent;border:0;font-size:23px}
+@media(max-width:950px){main{grid-template-columns:minmax(0,1fr) 285px}.guide{padding:20px 16px}.stage-top,.stage-caption{left:12px;right:12px}}
+@media(max-width:720px){main{display:flex;flex-direction:column}#stage{min-height:52vh}.toolbar{order:1}.guide{order:2;border-left:0;border-top:1px solid var(--line)}.top{padding:0 12px}.stage-top{align-items:flex-start;flex-direction:column}.stage-caption{font-size:8px}.views button{font-size:11px}}
+
+.guide{padding:18px 19px 22px;scrollbar-width:thin}
+.guide h1{font-size:37px;line-height:1.03;margin:6px 0 8px}
+.guide .intro,.detail p{font-size:12px;line-height:1.46}
+.quest{margin:12px 0 13px;padding:9px 11px}
+.rooms{margin:0;border:none;padding:0}
+.room-buttons button{display:flex;align-items:center;gap:7px;text-align:left;padding:7px 6px;min-height:35px}
+.room-buttons button::before{content:attr(data-number);color:#885c21;font:700 13px Georgia,serif}
+.room-buttons button[aria-pressed=true]::before{color:#eac88c}
+.room-buttons button.visited::after{content:"✓";margin-left:auto;color:#628057}
+.room-buttons button[aria-pressed=true]::after{color:#efcf92}
+.room-buttons button:hover{border-color:#96713c}
+.detail{margin-top:12px;padding:10px 12px}
+.detail h2{font-size:20px}
+#gallery{padding-top:12px}
+.room-objects button.active{background:#e5eadf;border-color:#768564}
+.exterior{margin-top:15px;border-top:1px solid var(--line);padding:11px 0;font-size:12px;font-weight:bold}
+.exterior summary{cursor:pointer;margin-bottom:9px}
+#viewport canvas{transition:opacity .2s}
+@media(max-width:720px){.guide h1{font-size:32px}.guide{padding:16px 20px}.top nav{gap:3px}.top button{padding:6px;font-size:10px}.brand{font-size:10px;gap:6px}}
