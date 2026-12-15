@@ -7,6 +7,7 @@ Jejak Betang adalah museum virtual 3D Rumah Betang Kalimantan Tengah. Kamu bisa 
 1. Di halaman GitHub ini, klik tombol hijau **Code**, lalu pilih **Download ZIP**.
 2. Ekstrak ZIP dan buka folder hasil ekstraknya.
 3. Klik dua kali **[Game-Jejak-Betang.html](./Game-Jejak-Betang.html)**. Jika perlu, klik kanan pada file di komputermu, pilih **Open with**, lalu pilih Chrome atau Edge.
+4. Hasil di tampilkan
 
 Demo berjalan offline setelah diunduh. Kamu tidak perlu memasang aplikasi tambahan atau menjalankan server.
 
